@@ -1,0 +1,56 @@
+{
+  "global": {
+    "cmd-x": {
+      "command": "mod.open",
+      "args": {
+        "name": "keyboard-palette"
+      }
+    },
+    "ctrl-cmd-f": "pane.zoom",
+    "cmd-shift-h": "pane.go:left",
+    "cmd-shift-j": "pane.go:down",
+    "cmd-shift-k": "pane.go:up",
+    "cmd-shift-l": "pane.go:right",
+    "ctrl-x 2": "pane.split:down",
+    "ctrl-x 3": "pane.split:right",
+    "ctrl-x 0": "pane.close",
+    "ctrl-x n": "space.new",
+    "ctrl-alt-n": "space.next",
+    "ctrl-alt-p": "space.prev",
+    "ctrl-x t": "tab.new",
+    "ctrl-tab": "tab.next",
+    "ctrl-shift-tab": "tab.prev"
+  },
+  "terminal": {
+    "cmd-b": {
+      "command": "terminal.send_key",
+      "args": {
+        "keys": "alt-b"
+      }
+    },
+    "cmd-f": {
+      "command": "terminal.send_key",
+      "args": {
+        "keys": "alt-f"
+      }
+    },
+    "ctrl-s": "terminal.search",
+    "ctrl-shift-c": "terminal.copy",
+    "ctrl-shift-v": "terminal.paste"
+  },
+  "layout:keyboard": {
+    "cmd-1": "space.select:1",
+    "cmd-2": "space.select:2",
+    "cmd-3": "space.select:3",
+    "cmd-4": "space.select:4",
+    "cmd-5": "space.select:5",
+    "cmd-6": "space.select:6",
+    "cmd-7": "space.select:7",
+    "cmd-8": "space.select:8",
+    "cmd-9": "space.select:9",
+    "f1": "keyboard-sheet-tabs.sidebar",
+    "f2": "keyboard-sheet-tabs.terminal",
+    "f3": "keyboard-sheet-tabs.files",
+    "f4": "keyboard-sheet-tabs.changes"
+  }
+}

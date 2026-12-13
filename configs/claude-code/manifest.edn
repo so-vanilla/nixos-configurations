@@ -6,11 +6,13 @@
  {:macos
   [[:home ".claude/CLAUDE.md"]
    [:home ".claude/settings.json"]
-   [:home ".claude/skills"]],
+   [:home ".claude/skills"]
+   [:home ".claude/hooks/space-autoname"]],
   :linux
   [[:home ".claude/CLAUDE.md"]
    [:home ".claude/settings.json"]
-   [:home ".claude/skills"]]},
+   [:home ".claude/skills"]
+   [:home ".claude/hooks/space-autoname"]]},
  :links
  [{:source "shared/CLAUDE.md", :target [:home ".claude/CLAUDE.md"]}
   {:source "shared/settings.json",
@@ -18,5 +20,8 @@
   {:source "shared/skills",
    :target [:home ".claude/skills"],
    :tree true,
-   :optional true}],
+   :optional true}
+  {:source "shared/hooks/space-autoname",
+   :target [:home ".claude/hooks/space-autoname"],
+   :tree true}],
  :variants {"default" {:links []}}}

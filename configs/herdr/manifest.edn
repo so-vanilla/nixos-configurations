@@ -1,0 +1,14 @@
+{:version 1,
+ :id "herdr",
+ :platforms [:macos],
+ :default "default",
+ :roots
+ {:macos
+  [[:config "herdr-app/keys.json"]
+   [:config "herdr-app/layouts"]
+   [:config "herdr-app/mods"]]},
+ :links
+ [{:source "macos/keys.json", :target [:config "herdr-app/keys.json"]}
+  {:source "shared/layouts", :target [:config "herdr-app/layouts"], :tree true}
+  {:source "shared/mods", :target [:config "herdr-app/mods"], :tree true}],
+ :variants {"default" {:links []}}}

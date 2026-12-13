@@ -1,5 +1,18 @@
 {
   "skillOverrides": {
     "rubber-duck": "user-invocable-only"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bb ~/.claude/hooks/space-autoname/space-autoname.bb",
+            "async": true
+          }
+        ]
+      }
+    ]
   }
 }

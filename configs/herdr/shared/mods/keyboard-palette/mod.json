@@ -1,0 +1,6 @@
+{
+  "place": "none",
+  "title": "Command palette (keyboard)",
+  "cloned_from": { "name": "palette", "version": "0.1.21" },
+  "overlay": { "kind": "popup", "at": "top", "offset": 40, "width": 640, "height": 0.8 }
+}
