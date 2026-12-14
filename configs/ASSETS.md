@@ -13,6 +13,8 @@ work実機の配置は未取得。work版は既存Home Managerの宣言に基づ
 | Claude Code / Codex | 保存した `flake-my-claude` の指示・Skills。Claude Codeの宣言済みskillOverridesも移植 |
 | Herdr | 2026-12-14時点の `~/.config/herdr-app` から、自作の `keyboard` レイアウト・`keyboard-*` mod・`keys.json` を保存。アプリが書き出す `jsconfig.json`・`*.d.ts` は除外。Windows版 `keys.json` はcmdをaltへ置き換えたもので、自動配置は対象外 |
 | Claude Code space-autoname hook | Herdrのスペース名をHaikuで付けるUserPromptSubmit hook。新規作成 |
+| Claude Code fork-spawn hook | `/fork`した会話をHerdrの新しいスペースで`claude --resume`するSessionStart hook。既存の`~/.claude`から移植 |
+| Claude Code statusline | Codex風のstatusLineスクリプト。既存の`~/.claude`から移植 |
 | Pure | 現在導入されているPureのfunctions・conf.dを同梱。Nix prompt専用関数とその呼び出し・既定値を削除 |
 
 Pureの取得元は [pure-fish/pure](https://github.com/pure-fish/pure)。同梱版のversionは `fish/vendor/pure/conf.d/pure.fish`、ライセンスは `fish/vendor/pure/LICENSE` を参照。

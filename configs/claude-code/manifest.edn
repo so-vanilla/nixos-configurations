@@ -7,12 +7,16 @@
   [[:home ".claude/CLAUDE.md"]
    [:home ".claude/settings.json"]
    [:home ".claude/skills"]
-   [:home ".claude/hooks/space-autoname"]],
+   [:home ".claude/hooks/space-autoname"]
+   [:home ".claude/hooks/fork-spawn"]
+   [:home ".claude/statusline.bb"]],
   :linux
   [[:home ".claude/CLAUDE.md"]
    [:home ".claude/settings.json"]
    [:home ".claude/skills"]
-   [:home ".claude/hooks/space-autoname"]]},
+   [:home ".claude/hooks/space-autoname"]
+   [:home ".claude/hooks/fork-spawn"]
+   [:home ".claude/statusline.bb"]]},
  :links
  [{:source "shared/CLAUDE.md", :target [:home ".claude/CLAUDE.md"]}
   {:source "shared/settings.json",
@@ -23,5 +27,10 @@
    :optional true}
   {:source "shared/hooks/space-autoname",
    :target [:home ".claude/hooks/space-autoname"],
-   :tree true}],
+   :tree true}
+  {:source "shared/hooks/fork-spawn",
+   :target [:home ".claude/hooks/fork-spawn"],
+   :tree true}
+  {:source "shared/statusline.bb",
+   :target [:home ".claude/statusline.bb"]}],
  :variants {"default" {:links []}}}
