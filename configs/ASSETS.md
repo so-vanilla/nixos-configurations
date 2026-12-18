@@ -7,13 +7,15 @@ work実機の配置は未取得。work版は既存Home Managerの宣言に基づ
 |---|---|
 | Git / Fish | 保存した `nixos-configuration/home-manager/programs/` とmacOS生成結果。OS・work差分を移植し、Nix専用機能・direnvを除去 |
 | AeroSpace | 既存リポジトリの `aerospace.toml` を内容変更なしで保存 |
-| Zed macOS / Windows | 既存リポジトリの4ファイルを内容変更なしで保存。Windows自動配置は対象外 |
+| Zed macOS / Windows | 既存リポジトリの4ファイルを保存。Windows版は2026-12-18時点の `%APPDATA%\Zed` の内容へ更新。Windows自動配置は対象外 |
 | bat / btop / eza / Fishのテーマ | 現在配置されているCatppuccin Latte資材を保存。btop設定・ezaテーマの末尾の空行だけ正規化 |
 | GPG / VS Code / marksman | 既存の宣言またはmacOS生成結果に基づく通常の設定ファイル |
 | Claude Code / Codex | 保存した `flake-my-claude` の指示・Skills。Claude Codeの宣言済みskillOverridesも移植 |
-| Herdr | 2026-12-14時点の `~/.config/herdr-app` から、自作の `keyboard` レイアウト・`keyboard-*` mod・`keys.json` を保存。アプリが書き出す `jsconfig.json`・`*.d.ts` は除外。Windows版 `keys.json` はcmdをaltへ置き換えたもので、自動配置は対象外 |
+| Herdr | 2026-12-14時点の `~/.config/herdr-app` から、自作の `keyboard` レイアウト・`keyboard-*` mod・`keys.json` を保存。アプリが書き出す `jsconfig.json`・`*.d.ts` は除外。Windows版 `keys.json` はcmdをaltへ置き換えたもので、自動配置は対象外。2026-12-18にWindows版の `keyboard-sheet-pane`・`tab-new-before` mod、`main-edited` レイアウト、`keys.json`・`settings.json`（`wsl` はこのPCのdistro名）を取り込み |
 | Claude Code space-autoname hook | Herdrのスペース名をHaikuで付けるUserPromptSubmit hook。新規作成 |
 | Claude Code fork-spawn hook | `/fork`した会話をHerdrの新しいスペースで`claude --resume`するSessionStart hook。既存の`~/.claude`から移植 |
+| Claude Code win division | WSL実機の `~/.claude` から、`herdr-app.exe` 対応・同一space内tabでのfork・worktree-label／session-autoname hookを含むsettings・hooksを移植。OTELのenv（APIキー）・autoMode・statusLineの絶対パスは除外 |
+| Claude Code keybindings | 実機の `~/.claude/keybindings.json` を保存 |
 | Claude Code statusline | Codex風のstatusLineスクリプト。既存の`~/.claude`から移植 |
 | Pure | 現在導入されているPureのfunctions・conf.dを同梱。Nix prompt専用関数とその呼び出し・既定値を削除 |
 

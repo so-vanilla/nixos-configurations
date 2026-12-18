@@ -438,7 +438,6 @@
   {
     "context": "vim_mode == insert",
     "unbind": {
-      "ctrl-x ctrl-a": "assistant::InlineAssist",
       "ctrl-x ctrl-z": "editor::Cancel",
       "ctrl-x ctrl-o": "editor::ShowCompletions",
       "ctrl-x ctrl-c": "editor::ShowEditPrediction"
@@ -570,7 +569,6 @@
     "context": "Terminal",
     "unbind": {
       "ctrl-shift-.": "agent::AddSelectionToThread",
-      "ctrl-i": "assistant::InlineAssist",
       "ctrl-shift-a": "editor::SelectAll",
       "ctrl-shift-5": "pane::SplitRight",
       "ctrl-shift-l": "terminal::Clear",
@@ -912,7 +910,6 @@
   {
     "context": "!AcpThread > Editor && mode == full",
     "unbind": {
-      "ctrl-enter": "assistant::InlineAssist",
       "shift-enter": "editor::ExpandExcerpts",
       "ctrl-f8": "editor::GoToHunk",
       "ctrl-shift-f8": "editor::GoToPreviousHunk",
@@ -1532,12 +1529,12 @@
   {
     "context": "Workspace",
     "bindings": {
-      "ctrl-alt-n": "multi_workspace::NextProject",
-      "ctrl-alt-p": "multi_workspace::PreviousProject",
-      "alt-shift-n": "multi_workspace::NextThread",
-      "alt-shift-p": "multi_workspace::PreviousThread",
+      "alt-shift-n": "multi_workspace::NextProject",
+      "alt-shift-p": "multi_workspace::PreviousProject",
+      "ctrl-alt-n": "multi_workspace::NextThread",
+      "ctrl-alt-p": "multi_workspace::PreviousThread",
       "alt-p p": "projects::OpenRecent",
-      "alt-p n": "multi_workspace::NewThread",
+      "alt-p n": "agent::NewThread",
       "alt-p s": "multi_workspace::FocusWorkspaceSidebar",
       "alt-p o": "projects::OpenFolderInWsl",
       "alt-p a": "workspace::AddFolderToProject",

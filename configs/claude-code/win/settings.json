@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "model": "opus",
+  "worktree": {
+    "baseRef": "fresh"
+  },
+  "enabledPlugins": {
+    "mattpocock-skills@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
+  "language": "japanese",
+  "feedbackDrafts": "notify",
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "promptSuggestionEnabled": false,
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-and-agents-md"
+      }
+    }
+  },
+  "theme": "light",
+  "editorMode": "normal",
+  "preferredNotifChannel": "terminal_bell",
+  "inputNeededNotifEnabled": true,
+  "switchModelsOnFlag": false,
+  "skillOverrides": {
+    "rubber-duck": "user-invocable-only"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bb ~/.claude/statusline.bb",
+    "padding": 0
+  },
+  "agentPushNotifEnabled": true,
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{ echo \"# anti-sycophancy skill (active for this session)\"; awk 'NR==1&&/^---$/{f=1;next} f&&/^---$/{f=0;next} !f' \"$HOME/.claude/skills/anti-sycophancy/SKILL.md\"; } 2>/dev/null || true"
+          }
+        ]
+      },
+      {
+        "matcher": "fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bb ~/.claude/hooks/fork-spawn/fork-spawn.bb",
+            "async": true
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bb ~/.claude/hooks/worktree-label/worktree-label.bb",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bb ~/.claude/hooks/worktree-label/worktree-label.bb",
+            "async": true
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bb ~/.claude/hooks/session-autoname/session-autoname.bb apply",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bb ~/.claude/hooks/session-autoname/session-autoname.bb gen",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "EnterWorktree|ExitWorktree",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bb ~/.claude/hooks/worktree-label/worktree-label.bb",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -2,6 +2,8 @@
 set -gx EDITOR "zed.exe --wait"
 set -gx VISUAL "$EDITOR"
 
+/home/sci02289/.local/bin/mise activate fish | source # added by https://mise.run/fish
+
 status is-interactive; or return
 set -g fish_greeting
 if type -q python3
@@ -30,6 +32,6 @@ abbr --add grep rg
 abbr --add rm trash-put
 alias h cd
 alias q exit
-alias e zed.exe
-alias ec 'zed.exe --wait'
+alias e zed
+alias ec 'zed --wait'
 alias kills 'killall slack .Discord-wrapped'

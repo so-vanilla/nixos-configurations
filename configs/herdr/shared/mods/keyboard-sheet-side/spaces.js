@@ -94,6 +94,15 @@ function glyph(status) {
   return status === "blocked" || status === "done" ? "●" : "·";
 }
 
+// Windows local: each status gets its own shape, not only its own color.
+// working: spinner / blocked: "!" / done: filled dot / idle: hollow dot
+function statusMark(t, status, size) {
+  if (status === "working")
+    return svg("mods/workspace-chrome/spinner.svg").size(size).flex_none().text_color(tone(t, status)).spin(900);
+  const ch = status === "blocked" ? "!" : status === "done" ? "●" : "○";
+  return div().text_size(size).when(status === "blocked", el => el.font_bold()).text_color(tone(t, status)).child(ch);
+}
+
 function tone(t, status) {
   return t[status] ?? t.unknown;
 }
@@ -146,7 +155,32 @@ export class SpaceList {
     for (const s of sp) if (!this.shown.has(s.id)) this.born[s.id] ??= now;
     const due = this.due(now, sp, panes(), ms);
     if (due.size) this.refreshGit(due, cx);
+    this.autoname(sp);
     if (sp.some((s) => !this.shown.has(s.id)) || this.orderingDue(now, ms)) cx.notify();
+  }
+
+  // Windows local: a space in a linked worktree is named "<repo>/<worktree folder>".
+  // Only spaces nobody named, or whose name is still the one set here, are renamed;
+  // back in a main checkout, the name returns to Herdr's own (the repo's).
+  autoname(sp) {
+    const mine = { ...(shared("keyboard.autonames") ?? {}) };
+    let changed = false;
+    for (const s of sp) {
+      const g = this.git[this.at[s.id]];
+      if (!g) continue;
+      const ours = mine[s.id];
+      if (s.named && s.name !== ours) { if (ours) { delete mine[s.id]; changed = true; } continue; }
+      const want = g.linked && g.top ? `${g.name}/${base(g.top)}` : null;
+      if (want && s.name !== want) {
+        run("space.rename", { id: s.id, name: want });
+        mine[s.id] = want; changed = true;
+      } else if (!want && ours) {
+        run("space.rename", { id: s.id, name: "" });
+        delete mine[s.id]; changed = true;
+      }
+    }
+    for (const id of Object.keys(mine)) if (!sp.some((s) => s.id === id)) { delete mine[id]; changed = true; }
+    if (changed) setShared("keyboard.autonames", mine);
   }
 
   // Places whose git could have changed: new ones (a new space, a cd), where a
@@ -317,7 +351,7 @@ export class SpaceList {
       );
       const name = repoName(repo);
       const [ahead, behind] = counts.code === 0 ? counts.stdout.trim().split(/\s+/).map(Number) : [0, 0];
-      const info = { name, branch: branch.code === 0 ? branch.stdout.trim().replace(/^refs\/heads\//, "") : "(detached)", ahead, behind, repo: JSON.stringify([on, repo]), linked: repo !== `${top}/.git` };
+      const info = { name, branch: branch.code === 0 ? branch.stdout.trim().replace(/^refs\/heads\//, "") : "(detached)", ahead, behind, repo: JSON.stringify([on, repo]), linked: repo !== `${top}/.git`, top };
       this.git[key] = info;
       if (!on) this.watch(repo, cx);
     } catch {
@@ -508,7 +542,7 @@ export class SpaceList {
       return text === fullName || text === label;
     };
     const branch = same(raw) || raw === "master" || raw === "main" ? "" : raw;
-    const repo = tree || same(g.name) ? "" : g.name;
+    const repo = tree || same(g.name) || fullName.startsWith(`${g.name.toLowerCase()}/`) ? "" : g.name;
     const where = [repo, branch].filter(Boolean).join(" \u00b7 ");
     return h_flex()
       .flex_auto()
@@ -580,8 +614,8 @@ export class SpaceList {
           .child(div().flex_initial().min_w(SIDE_MIN).truncate().text_color(on ? t.foreground : t.muted).child(emoji && !tree ? w.name.slice(emoji.length).trimStart() : w.name))
           .child(g ? this.gitTail(g, tree, w.name, t) : div().flex_1())
           // Agent status, the same mark as the rail: the space stands in for the agents list.
-          .when(Boolean(w.status), el => el.child(div().flex_none().w(10).text_size(11).text_color(tone(t, w.status))
-            .tooltip(w.status).child(glyph(w.status)))),
+          .when(Boolean(w.status), el => el.child(h_flex().id(`space-status-${w.id}`).flex_none().w(12).justify_center()
+            .tooltip(w.status).child(statusMark(t, w.status, 11)))),
       );
   }
 
@@ -605,7 +639,7 @@ export class SpaceList {
         : emoji ? div().text_size(14).child(emoji)
         : div().size(12).rounded(4).bg(fill).opacity(w.active ? 1 : 0.75))
       .when(i < 9, el => el.child(div().absolute().left(2).text_size(10).text_color(t.dim).child(String(i + 1))))
-      .child(div().absolute().right(2).text_size(10).text_color(tone(t, w.status)).child(glyph(w.status))));
+      .when(Boolean(w.status), el => el.child(div().absolute().right(2).child(statusMark(t, w.status, 10)))));
   }
 
   rows(t, collapsed, sp) {

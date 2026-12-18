@@ -15,11 +15,47 @@
     "ctrl-x 3": "pane.split:right",
     "ctrl-x 0": "pane.close",
     "ctrl-x n": "space.new",
-    "ctrl-alt-n": "space.next",
-    "ctrl-alt-p": "space.prev",
+    "ctrl-alt-n": "agent.next",
+    "ctrl-alt-p": "agent.prev",
     "ctrl-x t": "tab.new",
     "ctrl-tab": "tab.next",
-    "ctrl-shift-tab": "tab.prev"
+    "ctrl-shift-tab": "tab.prev",
+    "alt-shift-n": "space.next",
+    "alt-shift-p": "space.prev",
+    "alt-<": "tab.prev",
+    "alt->": "tab.next",
+    "alt-shift-,": "tab.prev",
+    "alt-shift-.": "tab.next",
+    "ctrl-x shift-t": {
+      "command": "mod.open",
+      "args": {
+        "name": "tab-new-before"
+      }
+    },
+    "ctrl-alt-<": {
+      "command": "tab.move",
+      "args": {
+        "by": -1
+      }
+    },
+    "ctrl-alt->": {
+      "command": "tab.move",
+      "args": {
+        "by": 1
+      }
+    },
+    "ctrl-alt-shift-,": {
+      "command": "tab.move",
+      "args": {
+        "by": -1
+      }
+    },
+    "ctrl-alt-shift-.": {
+      "command": "tab.move",
+      "args": {
+        "by": 1
+      }
+    }
   },
   "terminal": {
     "alt-b": {

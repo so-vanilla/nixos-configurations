@@ -73,7 +73,7 @@ divisionを省略すると各コンフィグのdefaultを使う。`work` がな�
 
 ## 設定内容とローカル編集
 
-- Git・Fishはdefault／workを持つ。workのeditorは `zed.exe`、Gitのユーザー名・メールはプライベートの値を初期値とする。
+- Git・Fishはdefault／workを持つ。Claude Codeはdefault（macOS向けhook）／win（WSL上でWindows版Herdrを使うhook）を持つ。workのeditorは `zed.exe`、Gitのユーザー名・メールはプライベートの値を初期値とする。
 - GitのOS別credential helperはmacOSが `gh`、Linux/WSLが `store`。GPGはPATH上の `gpg` を使用する。
 - workファイルを仕事用に編集した差分は、ユーザーがcommitせず運用する。
 - Fishには通常コマンドによる初期化、既存のalias・abbr・`cy`・Pureを移植した。

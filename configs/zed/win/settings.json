@@ -1,5 +1,7 @@
 {
+  "disable_ai": true,
   "git_panel": {
+    "group_by": "none",
     "tree_view": true
   },
   "on_new_window": "readme",

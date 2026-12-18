@@ -231,6 +231,20 @@
           "type": "column",
           "children": [
             {
+              "id": "agents",
+              "type": "block",
+              "content": {
+                "mod": "keyboard-sheet-side",
+                "props": {
+                  "part": "agents"
+                }
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            },
+            {
               "id": "spaces",
               "type": "block",
               "content": {
@@ -313,7 +327,7 @@
                     "pane": {
                       "header": {
                         "content": {
-                          "mod": "sheet-pane"
+                          "mod": "keyboard-sheet-pane"
                         },
                         "height": 32,
                         "program_background": true

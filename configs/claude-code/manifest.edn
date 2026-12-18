@@ -6,31 +6,57 @@
  {:macos
   [[:home ".claude/CLAUDE.md"]
    [:home ".claude/settings.json"]
+   [:home ".claude/keybindings.json"]
    [:home ".claude/skills"]
    [:home ".claude/hooks/space-autoname"]
    [:home ".claude/hooks/fork-spawn"]
+   [:home ".claude/hooks/worktree-label"]
+   [:home ".claude/hooks/session-autoname"]
    [:home ".claude/statusline.bb"]],
   :linux
   [[:home ".claude/CLAUDE.md"]
    [:home ".claude/settings.json"]
+   [:home ".claude/keybindings.json"]
    [:home ".claude/skills"]
    [:home ".claude/hooks/space-autoname"]
    [:home ".claude/hooks/fork-spawn"]
+   [:home ".claude/hooks/worktree-label"]
+   [:home ".claude/hooks/session-autoname"]
    [:home ".claude/statusline.bb"]]},
  :links
  [{:source "shared/CLAUDE.md", :target [:home ".claude/CLAUDE.md"]}
-  {:source "shared/settings.json",
-   :target [:home ".claude/settings.json"]}
+  {:source "shared/keybindings.json",
+   :target [:home ".claude/keybindings.json"]}
   {:source "shared/skills",
    :target [:home ".claude/skills"],
    :tree true,
    :optional true}
-  {:source "shared/hooks/space-autoname",
-   :target [:home ".claude/hooks/space-autoname"],
-   :tree true}
-  {:source "shared/hooks/fork-spawn",
-   :target [:home ".claude/hooks/fork-spawn"],
-   :tree true}
   {:source "shared/statusline.bb",
    :target [:home ".claude/statusline.bb"]}],
- :variants {"default" {:links []}}}
+ :variants
+ {"default"
+  {:links
+   [{:source "default/settings.json",
+     :target [:home ".claude/settings.json"]}
+    {:source "default/hooks/space-autoname",
+     :target [:home ".claude/hooks/space-autoname"],
+     :tree true}
+    {:source "default/hooks/fork-spawn",
+     :target [:home ".claude/hooks/fork-spawn"],
+     :tree true}]},
+  "win"
+  {:links
+   [{:source "win/settings.json",
+     :target [:home ".claude/settings.json"]}
+    {:source "win/hooks/space-autoname",
+     :target [:home ".claude/hooks/space-autoname"],
+     :tree true}
+    {:source "win/hooks/fork-spawn",
+     :target [:home ".claude/hooks/fork-spawn"],
+     :tree true}
+    {:source "win/hooks/worktree-label",
+     :target [:home ".claude/hooks/worktree-label"],
+     :tree true}
+    {:source "win/hooks/session-autoname",
+     :target [:home ".claude/hooks/session-autoname"],
+     :tree true}]}}}
