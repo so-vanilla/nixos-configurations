@@ -1,0 +1,17 @@
+{:version 1,
+ :id "herdr-core",
+ :platforms [:linux],
+ :default "default",
+ :roots
+ {:linux
+  [[:config "herdr-core/templates"]
+   [:home ".local/bin/herdr-app"]]},
+ :links
+ [{:source "shared/templates",
+   :target [:config "herdr-core/templates"],
+   :tree true}],
+ :variants
+ {"default" {:links []},
+  "win"
+  {:links
+   [{:source "win/herdr-app", :target [:home ".local/bin/herdr-app"]}]}}}

@@ -1,0 +1,85 @@
+diff --git a/better-sidebar/mods/better-sidebar/views/lists.js b/better-sidebar/mods/better-sidebar/views/lists.js
+index 8635c3b..83cdbd7 100644
+--- a/better-sidebar/mods/better-sidebar/views/lists.js
++++ b/better-sidebar/mods/better-sidebar/views/lists.js
+@@ -2,7 +2,7 @@
+ // each space's tabs and agents under it, and Agents. With `combined: false` in the settings: the
+ // two lists one above the other, as two blocks of this mod would draw them.
+ import { v_flex, h_flex } from "gpui-base";
+-import { focused, theme, setAgentOrder } from "herdr";
++import { focused, theme, setAgentOrder, run, nextCommand, checking } from "herdr";
+ import { Spaces } from "./spaces.js";
+ import { Agents } from "./agents.js";
+ import { TEXT, Badge, Rail } from "./ui.js";
+@@ -17,6 +17,31 @@ export class Lists {
+     this.agents.init(props, cx);
+     const saved = localStorage.getItem("lists.tab");
+     this.tab = TABS.includes(saved) ? saved : "spaces";
++    // Local patch: `next-row` / `prev-row` step through the Spaces tab's rows
++    // (agents and agentless tabs) in drawn order.
++    this.rows = null;
++    if (!checking())
++      cx.spawn(async () => {
++        for (;;) {
++          const command = await nextCommand();
++          if (command === "next-row") this.step(1);
++          else if (command === "prev-row") this.step(-1);
++        }
++      });
++  }
++
++  // Without a drawn Spaces tab (the Agents tab is showing), Herdr's agent order.
++  step(by) {
++    const rows = this.rows;
++    if (!rows?.length) return run(by > 0 ? "agent.next" : "agent.prev");
++    const f = focused();
++    // focused().agent can name the last agent while a shell tab shows: match the terminal.
++    let at = f?.terminal ? rows.findIndex((r) => r.a?.address === f.terminal) : -1;
++    if (at === -1) at = rows.findIndex((r) => (r.a ? r.a.tab : r.tab.id) === f?.tab);
++    const next = rows[at === -1 ? (by > 0 ? 0 : rows.length - 1) : (at + by + rows.length) % rows.length];
++    if (next.a) return run("pane.focus", { pane: next.a.pane });
++    run("space.select", { id: next.w.id });
++    run("tab.select", { id: next.tab.id });
+   }
+ 
+   pick(tab, cx) {
+@@ -52,7 +77,10 @@ export class Lists {
+ 
+     const view = this.agents.readView();
+     root.child(this.tabBar(t, view));
+-    if (this.tab !== "spaces") return root.child(this.agents.render({ view, heading: false }));
++    if (this.tab !== "spaces") {
++      this.rows = null;
++      return root.child(this.agents.render({ view, heading: false }));
++    }
+ 
+     // Spaces, each with its tabs and agents beneath in tab order, so rows don't move as
+     // their state changes; next-agent keys follow that order.
+@@ -64,6 +92,7 @@ export class Lists {
+     const pinned = view.groups.find((g) => g.id === "pinned");
+     const pinList = pinned?.members.map((a) => a.address) ?? [];
+     order.push(...pinList);
++    const rows = (pinned?.members ?? []).map((a) => ({ a }));
+     const pins = new Set(pinList);
+     const hasAgentTab = new Set(all.map((a) => a.tab));
+     const agentsByTab = new Map();
+@@ -87,7 +116,10 @@ export class Lists {
+           ? (agentsByTab.get(tab.id) ?? []).map((a) => ({ a }))
+           : tab.settled ? [] : [{ tab }],
+       );
+-      for (const x of items) if (x.a) order.push(x.a.address);
++      for (const x of items) {
++        if (x.a) order.push(x.a.address);
++        rows.push(x.a ? { a: x.a } : { w, tab: x.tab });
++      }
+       const before = tree ? [tree.startsWith("└") ? "" : "│"] : [];
+       return items.flatMap((x, i) => {
+         const last = i === items.length - 1 && !kids;
+@@ -103,6 +135,7 @@ export class Lists {
+     const frame = this.spaces.createFrame({ sp: view.sp, ps: view.allPanes });
+     const body = this.spaces.body(t, false, frame);
+     setAgentOrder(order);
++    this.rows = rows;
+     return root.child(body);
+   }
+ 

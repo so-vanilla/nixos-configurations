@@ -55,7 +55,8 @@
       "args": {
         "by": 1
       }
-    }
+    },
+    "cmd-shift-b": "better-sidebar.toggle-panel"
   },
   "terminal": {
     "alt-b": {
@@ -88,5 +89,26 @@
     "f2": "keyboard-sheet-tabs.terminal",
     "f3": "keyboard-sheet-tabs.files",
     "f4": "keyboard-sheet-tabs.changes"
+  },
+  "layout:keyboard-better": {
+    "alt-1": "space.select:1",
+    "alt-2": "space.select:2",
+    "alt-3": "space.select:3",
+    "alt-4": "space.select:4",
+    "alt-5": "space.select:5",
+    "alt-6": "space.select:6",
+    "alt-7": "space.select:7",
+    "alt-8": "space.select:8",
+    "alt-9": "space.select:9",
+    "f1": {
+      "command": "layout.toggle",
+      "args": {
+        "id": "sidebar"
+      }
+    },
+    "f5": "better-tabs.button:prs",
+    "f4": "better-tabs.button:issues",
+    "ctrl-alt-n": "better-sidebar.next-row",
+    "ctrl-alt-p": "better-sidebar.prev-row"
   }
 }

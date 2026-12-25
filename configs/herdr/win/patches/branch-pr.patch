@@ -1,0 +1,34 @@
+diff --git a/branch-pr/mods/branch-pr/github/reads.js b/branch-pr/mods/branch-pr/github/reads.js
+index 7bc5afc..31ddb6a 100644
+--- a/branch-pr/mods/branch-pr/github/reads.js
++++ b/branch-pr/mods/branch-pr/github/reads.js
+@@ -1,9 +1,19 @@
+ // Reads through the helper, which holds the `gh` calls. Authentication lives on
+ // this computer, including for remote spaces.
+-import { exec, appHome } from "herdr";
++import { exec, appHome, home } from "herdr";
+ import { duration, size } from "../settings.js";
+ import { runIdOf, searchQuery } from "./model.js";
+ 
++// Local patch: with WSL as This computer, local exec runs in the distro while
++// appHome() is a Windows path, so map C:\... to /mnt/c/... (Linux helper build).
++function helper() {
++  const path = `${appHome()}/mods/branch-pr/bin/herdr-pr`.replace(/\\/g, "/");
++  const drive = /^([A-Za-z]):\//.exec(path);
++  return drive && home().startsWith("/")
++    ? `/mnt/${drive[1].toLowerCase()}/${path.slice(3)}`
++    : path;
++}
++
+ const SEARCH_DEBOUNCE_MS = 450;
+ const LOG_TAIL_BYTES = 60000;
+ 
+@@ -33,7 +43,7 @@ export const readMethods = {
+     request = { tools: this.settings.tools, ...request };
+     // GitHub auth and the helper live on this computer, including for remote spaces.
+     const result = await exec(
+-      `${appHome()}/mods/branch-pr/bin/herdr-pr`,
++      helper(),
+       [JSON.stringify(request)],
+       { cwd: sp?.machine ? undefined : sp?.folder },
+     );

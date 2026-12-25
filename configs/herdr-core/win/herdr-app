@@ -1,0 +1,3 @@
+#!/bin/sh
+# WSL: 公式skillなどが呼ぶ herdr-app を Windows版へ渡す
+exec herdr-app.exe "$@"
