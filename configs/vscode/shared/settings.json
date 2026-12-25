@@ -1,4 +1,5 @@
 {
+  "terminal.integrated.enableImages": true,
   "catppuccin.accentColor": "pink",
   "editor.semanticHighlighting.enabled": true,
   "terminal.integrated.minimumContrastRatio": 1,

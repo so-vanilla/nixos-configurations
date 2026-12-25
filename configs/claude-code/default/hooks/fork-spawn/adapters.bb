@@ -12,19 +12,31 @@
 (defn resume-argv [session-id]
   ["claude" "--resume" session-id])
 
+(def herdr-app (some-> (fs/which "herdr-app") str))
+
+;; Opens the fork as a new tab in the forking session's own space
+;; (from its terminal's herdr.space label), not as a new space.
+(defn own-space []
+  (let [r (p/shell {:out :string :err :string :continue true}
+                   "hc" "get" (System/getenv "HC_TERMINAL_ID") "--json")]
+    (when (zero? (:exit r))
+      (get-in (json/parse-string (:out r)) ["labels" "herdr.space"]))))
+
 (def herdr
   {:name "herdr"
    :detect (fn [env]
              (and (seq (get env "HC_TERMINAL_ID"))
-                  (fs/which "herdr-app")))
+                  herdr-app))
    :spawn (fn [{:keys [session-id cwd title]}]
-            (p/shell {:out :string :err :string}
-                     "herdr-app" "do" "space.new"
-                     (json/generate-string
-                      (cond-> {:name title
-                               :argv (resume-argv session-id)
-                               :focus false}
-                        (seq cwd) (assoc :folder cwd)))))})
+            (let [space (own-space)]
+              (p/shell {:out :string :err :string}
+                       herdr-app "do" "tab.new"
+                       (json/generate-string
+                        (cond-> {:name title
+                                 :argv (resume-argv session-id)
+                                 :focus false}
+                          space (assoc :space space)
+                          (seq cwd) (assoc :folder cwd))))))})
 
 (def adapters
   [herdr])

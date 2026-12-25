@@ -43,6 +43,12 @@
      :tree true}
     {:source "default/hooks/fork-spawn",
      :target [:home ".claude/hooks/fork-spawn"],
+     :tree true}
+    {:source "default/hooks/worktree-label",
+     :target [:home ".claude/hooks/worktree-label"],
+     :tree true}
+    {:source "default/hooks/session-autoname",
+     :target [:home ".claude/hooks/session-autoname"],
      :tree true}]},
   "win"
   {:links

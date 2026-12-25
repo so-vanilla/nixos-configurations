@@ -2,8 +2,6 @@
 set -gx EDITOR "zed.exe --wait"
 set -gx VISUAL "$EDITOR"
 
-/home/sci02289/.local/bin/mise activate fish | source # added by https://mise.run/fish
-
 status is-interactive; or return
 set -g fish_greeting
 if type -q python3

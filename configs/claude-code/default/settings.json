@@ -59,6 +59,15 @@
             "async": true
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bb ~/.claude/hooks/worktree-label/worktree-label.bb",
+            "async": true
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -66,7 +75,33 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bb ~/.claude/hooks/space-autoname/space-autoname.bb",
+            "command": "bb ~/.claude/hooks/worktree-label/worktree-label.bb",
+            "async": true
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bb ~/.claude/hooks/session-autoname/session-autoname.bb apply",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bb ~/.claude/hooks/session-autoname/session-autoname.bb gen",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "EnterWorktree|ExitWorktree",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bb ~/.claude/hooks/worktree-label/worktree-label.bb",
             "async": true
           }
         ]

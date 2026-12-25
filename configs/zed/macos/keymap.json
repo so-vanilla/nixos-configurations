@@ -41,6 +41,7 @@
     "context": "Terminal",
     "bindings": {
       "cmd-shift-c": "terminal::Copy",
+      "ctrl-shift-c": "terminal::Copy",
     },
   },
   {
@@ -88,7 +89,7 @@
   {
     "context": "Workspace",
     "bindings": {
-      "f5": "outline_panel::Toggle"
+      "f6": "outline_panel::Toggle"
     }
   },
   {
@@ -1441,8 +1442,6 @@
   {
     "context": "Workspace",
     "bindings": {
-      "cmd-shift-p": "command_palette::Toggle",
-      "cmd-p": "file_finder::Toggle",
       "cmd-o": "workspace::Open",
       "cmd-n": "workspace::NewFile",
       "cmd-s": "workspace::Save",
@@ -1460,6 +1459,154 @@
     "context": "Editor && mode == full",
     "bindings": {
       "cmd-f": "buffer_search::Deploy"
+    }
+  },
+  // Win 版の Alt 系キーを Command へ置き換えたもの。先頭キーを既定動作が奪わないよう、先に解除する。
+  {
+    "context": "Workspace",
+    "unbind": {
+      "cmd-p": "file_finder::Toggle",
+      "cmd-shift-p": "command_palette::Toggle"
+    }
+  },
+  {
+    "context": "Pane",
+    "unbind": {
+      "cmd-g": "search::SelectNextMatch"
+    }
+  },
+  {
+    "context": "AcpThread",
+    "unbind": {
+      "cmd-g": "agent::SelectNextThreadMatch"
+    }
+  },
+  {
+    "context": "GitPicker",
+    "unbind": {
+      "cmd-1": "git_picker::ActivateBranchesTab"
+    }
+  },
+  {
+    "context": "RunModal",
+    "unbind": {
+      "cmd-1": "new_process_modal::ActivateTaskTab"
+    }
+  },
+  // LSP
+  {
+    "context": "Editor && vim_mode == normal",
+    "bindings": {
+      "cmd-h": "editor::Hover",
+      "cmd-l d": "editor::GoToDefinition",
+      "cmd-l shift-d": "editor::GoToDeclaration",
+      "cmd-l t": "editor::GoToTypeDefinition",
+      "cmd-l i": "editor::GoToImplementation",
+      "cmd-l r": "editor::FindAllReferences",
+      "cmd-l shift-r": "editor::Rename",
+      "cmd-l a": "editor::ToggleCodeActions",
+      "cmd-l n": "editor::GoToDiagnostic",
+      "cmd-l p": "editor::GoToPreviousDiagnostic",
+      "cmd-l s": "outline::Toggle",
+      "cmd-l shift-s": "project_symbols::Toggle",
+      "cmd-l c": "call_hierarchy::ShowIncomingCalls",
+      "cmd-l shift-c": "call_hierarchy::ShowOutgoingCalls",
+      "cmd-l cmd-l d": "editor::GoToDefinitionSplit",
+      "cmd-l cmd-l t": "editor::GoToTypeDefinitionSplit",
+      "cmd-l cmd-l o": "editor::OrganizeImports",
+      "cmd-l cmd-l f": "editor::Format",
+      "cmd-l cmd-l h": "editor::ToggleInlayHints",
+      "cmd-l cmd-l s": "editor::ShowSignatureHelp",
+      "cmd-l cmd-l r": "editor::RestartLanguageServer"
+    }
+  },
+  // Git
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-g g": "git_panel::ToggleFocus",
+      "cmd-g c": "git::Commit",
+      "cmd-g p": "git::Push",
+      "cmd-g shift-p": "git::Pull",
+      "cmd-g f": "git::Fetch",
+      "cmd-g b": "git::Branch",
+      "cmd-g w": "git::Worktree",
+      "cmd-g d": "git::Diff",
+      "cmd-g s": "git::ToggleStaged",
+      "cmd-g a": "git::StageAll",
+      "cmd-g shift-a": "git::UnstageAll",
+      "cmd-g o": "editor::ToggleSelectedDiffHunks",
+      "cmd-g l": "git::Blame",
+      "cmd-g shift-l": "editor::ToggleGitBlameInline",
+      "cmd-g h": "git::FileHistory",
+      "cmd-g cmd-g r": "git::Restore",
+      "cmd-g cmd-g shift-r": "git::RestoreFile",
+      "cmd-g cmd-g z": "git::StashAll",
+      "cmd-g cmd-g shift-z": "git::StashPop",
+      "cmd-g cmd-g v": "git::ViewStash",
+      "cmd-g cmd-g a": "git::Amend",
+      "cmd-g cmd-g p": "git::ForcePush",
+      "cmd-g cmd-g e": "editor::ExpandAllDiffHunks"
+    }
+  },
+  // プロジェクトとスレッド。WSL 専用の項目は除く。
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-shift-n": "multi_workspace::NextProject",
+      "cmd-shift-p": "multi_workspace::PreviousProject",
+      "ctrl-cmd-n": "multi_workspace::NextThread",
+      "ctrl-cmd-p": "multi_workspace::PreviousThread",
+      "cmd-p p": "projects::OpenRecent",
+      "cmd-p n": "agent::NewThread",
+      "cmd-p s": "multi_workspace::FocusWorkspaceSidebar",
+      "cmd-p o": "workspace::Open",
+      "cmd-p a": "workspace::AddFolderToProject",
+      "cmd-p r": "projects::OpenRemote",
+      "cmd-p w": "workspace::ActivateNextWindow",
+      "cmd-p shift-w": "workspace::ActivatePreviousWindow",
+      "cmd-p q": "workspace::CloseProject",
+      "cmd-p cmd-p o": "workspace::Open",
+      "cmd-p cmd-p c": "projects::OpenDevContainer",
+      "cmd-p cmd-p j": "multi_workspace::MoveProjectDown",
+      "cmd-p cmd-p k": "multi_workspace::MoveProjectUp",
+      "cmd-p cmd-p m": "multi_workspace::MoveProjectToNewWindow",
+      "cmd-p cmd-p n": "workspace::NewWindow",
+      "cmd-p cmd-p s": "zed::OpenProjectSettings",
+      "cmd-p cmd-p t": "zed::OpenProjectTasks",
+      "cmd-p cmd-p x": "workspace::ToggleWorktreeSecurity",
+      "cmd-p cmd-p shift-q": "workspace::CloseWindow"
+    }
+  },
+  // ズーム・検索・フォーカス
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-1": "workspace::ZoomIn",
+      "ctrl-cmd-f": "workspace::ToggleZoom",
+      "ctrl-cmd-s": "pane::DeploySearch",
+      "f5": "workspace::FocusCenterPane"
+    }
+  },
+  // Win 版と共通の Ctrl / Shift 系
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-shift-v": "editor::Paste"
+    }
+  },
+  {
+    "context": "vim_mode == visual",
+    "bindings": {
+      "shift-s": "vim::PushAddSurrounds"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-/": ["terminal::SendKeystroke", "ctrl-_"],
+      "shift-enter": ["terminal::SendKeystroke", "alt-enter"],
+      "ctrl-x ctrl-f": "file_finder::Toggle"
     }
   }
 ]

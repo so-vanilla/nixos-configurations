@@ -14,8 +14,9 @@ work実機の配置は未取得。work版は既存Home Managerの宣言に基づ
 | Herdr | 2026-12-14時点の `~/.config/herdr-app` から、自作の `keyboard` レイアウト・`keyboard-*` mod・`keys.json` を保存。アプリが書き出す `jsconfig.json`・`*.d.ts` は除外。Windows版 `keys.json` はcmdをaltへ置き換えたもので、自動配置は対象外。2026-12-18にWindows版の `keyboard-sheet-pane`・`tab-new-before` mod、`main-edited` レイアウト、`keys.json`・`settings.json`（`wsl` はこのPCのdistro名）を取り込み。2026-12-25にWindows版の `keyboard-better` レイアウトと `keys.json` を取り込み。このレイアウトが使う外部modは同梱せず、取得手順とローカル修正のpatchだけを `herdr/win/` に保存 |
 | herdr-core | WSL実機の `~/.config/herdr-core/templates` と、Windows版 `herdr-app.exe` を呼ぶ `~/.local/bin/herdr-app` を保存 |
 | Claude Code space-autoname hook | Herdrのスペース名をHaikuで付けるUserPromptSubmit hook。新規作成 |
-| Claude Code fork-spawn hook | `/fork`した会話をHerdrの新しいスペースで`claude --resume`するSessionStart hook。既存の`~/.claude`から移植 |
+| Claude Code fork-spawn hook | `/fork`した会話をHerdrの同じスペースの新しいタブで`claude --resume`するSessionStart hook。既存の`~/.claude`から移植 |
 | Claude Code win division | WSL実機の `~/.claude` から、`herdr-app.exe` 対応・同一space内tabでのfork・worktree-label／session-autoname hookを含むsettings・hooksを移植。OTELのenv（APIキー）・autoMode・statusLineの絶対パスは除外 |
+| Claude Code default division | 2026-12-19にwin divisionからworktree-label・session-autoname hookと、同一space内tabでのforkを移植。space-autoname hookはファイルを残し、settingsでの登録を外した |
 | Claude Code keybindings | 実機の `~/.claude/keybindings.json` を保存 |
 | Claude Code statusline | Codex風のstatusLineスクリプト。既存の`~/.claude`から移植 |
 | Pure | 現在導入されているPureのfunctions・conf.dを同梱。Nix prompt専用関数とその呼び出し・既定値を削除 |
