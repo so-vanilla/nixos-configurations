@@ -11,8 +11,8 @@ work実機の配置は未取得。work版は既存Home Managerの宣言に基づ
 | bat / btop / eza / Fishのテーマ | 現在配置されているCatppuccin Latte資材を保存。btop設定・ezaテーマの末尾の空行だけ正規化 |
 | GPG / VS Code / marksman | 既存の宣言またはmacOS生成結果に基づく通常の設定ファイル |
 | Claude Code / Codex | 保存した `flake-my-claude` の指示・Skills。Claude Codeの宣言済みskillOverridesも移植 |
-| Herdr | 2026-12-14時点の `~/.config/herdr-app` から、自作の `keyboard` レイアウト・`keyboard-*` mod・`keys.json` を保存。アプリが書き出す `jsconfig.json`・`*.d.ts` は除外。Windows版 `keys.json` はcmdをaltへ置き換えたもので、自動配置は対象外。2026-12-18にWindows版の `keyboard-sheet-pane`・`tab-new-before` mod、`main-edited` レイアウト、`keys.json`・`settings.json`（`wsl` はこのPCのdistro名）を取り込み。2026-12-25にWindows版の `keyboard-better` レイアウトと `keys.json` を取り込み。このレイアウトが使う外部modは同梱せず、取得手順とローカル修正のpatchだけを `herdr/win/` に保存 |
-| herdr-core | WSL実機の `~/.config/herdr-core/templates` と、Windows版 `herdr-app.exe` を呼ぶ `~/.local/bin/herdr-app` を保存 |
+| Herdr | 2026-12-14時点の `~/.config/herdr-app` から、自作の `keyboard` レイアウト・`keyboard-*` mod・`keys.json` を保存。アプリが書き出す `jsconfig.json`・`*.d.ts` は除外。Windows版 `keys.json` はcmdをaltへ置き換えたもので、自動配置は対象外。2026-12-18にWindows版の `keyboard-sheet-pane`・`tab-new-before` mod、`main-edited` レイアウト、`keys.json`・`settings.json`（`wsl` はこのPCのdistro名）を取り込み。2026-12-25にWindows版の `keyboard-better` レイアウトと `keys.json` を取り込み。このレイアウトが使う外部modは同梱せず、取得手順とローカル修正のpatchだけを保存。同日、`keyboard-better` レイアウトとpatchを `shared/` へ移し、macOS版 `keys.json` にaltをcmdへ置き換えて反映 |
+| herdr-core | WSL実機の `~/.config/herdr-core/templates` と、Windows版 `herdr-app.exe` を呼ぶ `~/.local/bin/herdr-app` を保存。templateはmacOSにも配置 |
 | Claude Code space-autoname hook | Herdrのスペース名をHaikuで付けるUserPromptSubmit hook。新規作成 |
 | Claude Code fork-spawn hook | `/fork`した会話をHerdrの同じスペースの新しいタブで`claude --resume`するSessionStart hook。既存の`~/.claude`から移植 |
 | Claude Code win division | WSL実機の `~/.claude` から、`herdr-app.exe` 対応・同一space内tabでのfork・worktree-label／session-autoname hookを含むsettings・hooksを移植。OTELのenv（APIキー）・autoMode・statusLineの絶対パスは除外 |

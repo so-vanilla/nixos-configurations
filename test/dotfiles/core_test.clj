@@ -172,6 +172,12 @@
       (is (not (fs/sym-link? root)))
       (is (= "private" (slurp (str (fs/path repo "configs/alpha/default/config"))))))))
 
+(deftest directory-without-manifest-is-not-a-config
+  (with-fixture [repo home]
+    (put! repo "configs/manual/README.md" "manual copy only")
+    (is (= ["alpha"] (keys (core/registry repo))))
+    (is (= 0 (:exit (run-cli repo home "all"))))))
+
 (deftest file-root-can-be-reinstalled
   (with-fixture [repo home]
     (put! repo "configs/alpha/manifest.edn"

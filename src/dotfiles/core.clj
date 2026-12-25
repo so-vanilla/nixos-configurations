@@ -101,7 +101,9 @@
   (let [directory (fs/path repo-root "configs")]
     (when-not (fs/directory? directory) (fail "configsディレクトリがありません"))
     (into (sorted-map)
-          (for [p (sort (fs/list-dir directory)) :when (fs/directory? p)]
+          ;; manifest.ednのないディレクトリ（configs/herdrなど手動配置の資材）は配置対象外
+          (for [p (sort (fs/list-dir directory))
+                :when (and (fs/directory? p) (fs/exists? (fs/path p "manifest.edn")))]
             (do
               (when (fs/sym-link? p) (fail (str "configディレクトリは実体にしてください: " p)))
               (let [manifest (validate-manifest! p (read-edn (fs/path p "manifest.edn")))]

@@ -1,9 +1,11 @@
 {:version 1,
  :id "herdr-core",
- :platforms [:linux],
+ :platforms [:macos :linux],
  :default "default",
  :roots
- {:linux
+ {:macos
+  [[:config "herdr-core/templates"]],
+  :linux
   [[:config "herdr-core/templates"]
    [:home ".local/bin/herdr-app"]]},
  :links
