@@ -77,6 +77,14 @@
             "async": true
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ \"$CLAUDE_CODE_SESSION_KIND\" = bg ] && [ -n \"$CLAUDE_ENV_FILE\" ]; then echo 'if t=$(python3 -I \"$HOME/.claude/skills/lazy-compact/scripts/self_compact.py\" --dry-run 2>/dev/null); then export HC_TERMINAL_ID=\"$t\"; else unset HC_TERMINAL_ID; fi' >> \"$CLAUDE_ENV_FILE\"; fi"
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
